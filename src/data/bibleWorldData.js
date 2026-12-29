@@ -1,0 +1,304 @@
+export const YOUTUBE_CHANNEL_URL =
+  'https://youtube.com/@biblelearnerskidstv?si=V34A7Pf61g8lNZcy';
+export const YOUTUBE_VIDEOS_URL = 'https://www.youtube.com/@BibleLearnersKidstv/videos';
+export const YOUTUBE_SHORTS_URL = 'https://www.youtube.com/@BibleLearnersKidstv/shorts';
+export const YOUTUBE_SUBSCRIBE_URL =
+  'https://www.youtube.com/@BibleLearnersKidstv?sub_confirmation=1';
+
+export const TV_SCREEN_SLIDES = [
+  { title: 'Bible Learners', subtitle: 'KIDS TV ★', pill: '5 Episodes Ready to Watch!' },
+  { title: 'Noah, Abraham,', subtitle: 'SAMUEL & JONAH 🌈', pill: 'Full Obedience Story' },
+  { title: 'Chloe, Where Is', subtitle: 'BABY JESUS? 🎄', pill: 'Christmas Short Story' },
+  { title: 'Jesus, Teach Me', subtitle: 'HOW TO PRAY! 🙏', pill: 'Tap TV to Watch Now' },
+  { title: 'Chloe, Mommy Is', subtitle: 'CALLING YOU! 💛', pill: 'Learning Obedience' },
+];
+
+function youtubeSearchUrl(query) {
+  return `https://www.youtube.com/@BibleLearnersKidstv/search?query=${encodeURIComponent(query)}`;
+}
+
+export const LANDMARKS = [
+  {
+    id: 'ark',
+    label: "Noah's Ark",
+    shortLabel: 'Ark',
+    emoji: '🌈',
+    badge: 'Bible Story',
+    color: '#2596be',
+    accent: '#f59e0b',
+    description:
+      'Discover how Noah obeyed God, built the big wooden ark, cared for the animals, and saw the very first rainbow promise in the sky!',
+    cameraPos: [-13.2, 6.2, 11.4],
+    cameraTarget: [-5.8, 1.5, 2.2],
+    anchor: [-5.8, 4.9, 2.2],
+    verse: {
+      text: 'I have set my rainbow in the clouds, and it will be the sign of the covenant between me and the earth.',
+      ref: 'Genesis 9:13',
+    },
+    lesson: 'Obedience & Trust — Even when something seems hard, God keeps every promise He makes.',
+    featuredVideoId: '_rPqFhxYe68',
+    quiz: {
+      question: 'What did God place in the sky as a sign of His promise to Noah?',
+      options: [
+        'A glowing rainbow',
+        'A floating castle',
+        'A golden crown',
+      ],
+      correctIndex: 0,
+      encouragement: 'Hooray! God placed a bright rainbow as His promise of love and faithfulness.',
+    },
+    youtubeQuery: youtubeSearchUrl('Noah obedience'),
+  },
+  {
+    id: 'bible',
+    label: 'Story Bible',
+    shortLabel: 'Verses',
+    emoji: '📖',
+    badge: 'Memory Verses',
+    color: '#e17a2f',
+    accent: '#fbbf24',
+    description:
+      'Flip through the glowing Golden Story Bible with Chloe! Tap to reveal kid-friendly memory verses about kindness, gratitude, courage, and love.',
+    cameraPos: [0.4, 5.4, 9.6],
+    cameraTarget: [0.0, 2.1, -0.4],
+    anchor: [0.0, 5.2, -0.4],
+    verse: {
+      text: 'Your word is a lamp for my feet, a light on my path.',
+      ref: 'Psalm 119:105',
+    },
+    lesson: "God's Word lights up our day and helps us choose love, kindness, and wisdom.",
+    featuredVideoId: 'gVqF91CE86M',
+    youtubeQuery: YOUTUBE_VIDEOS_URL,
+  },
+  {
+    id: 'tree',
+    label: 'Virtue Tree',
+    shortLabel: 'Virtues',
+    emoji: '🏮',
+    badge: 'Daily Values',
+    color: '#2e9e62',
+    accent: '#34d399',
+    description:
+      'Every glowing lantern on the Prayer & Virtue Tree celebrates a Christian value. Tap a lantern to light it up on the island and read a little prayer!',
+    cameraPos: [10.8, 6.4, 8.8],
+    cameraTarget: [4.8, 2.8, -2.5],
+    anchor: [4.8, 6.8, -2.5],
+    verse: {
+      text: 'But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness.',
+      ref: 'Galatians 5:22',
+    },
+    lesson: 'When we practice kindness, gratitude, and prayer, we shine bright like lanterns!',
+    featuredVideoId: '94e9aKoW8sc',
+    youtubeQuery: youtubeSearchUrl('prayer thank God'),
+  },
+  {
+    id: 'harp',
+    label: 'Worship Hill',
+    shortLabel: 'Worship',
+    emoji: '🎵',
+    badge: 'Songs & Harp',
+    color: '#8a56d8',
+    accent: '#c084fc',
+    description:
+      'Sit with the fluffy sheep on Shepherd Hill! Pluck the golden harp strings to play joyful praise melodies and learn about courage.',
+    cameraPos: [-11.2, 5.6, -7.8],
+    cameraTarget: [-4.2, 2.0, -4.4],
+    anchor: [-4.2, 5.2, -4.4],
+    verse: {
+      text: 'Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you.',
+      ref: 'Joshua 1:9',
+    },
+    lesson: 'Music and praise turn fear into bravery because God is always right beside us.',
+    featuredVideoId: 'ecX6-lwvLtA',
+    youtubeQuery: youtubeSearchUrl('I Can Talk to God song'),
+  },
+  {
+    id: 'tv',
+    label: 'Kids TV Stage',
+    shortLabel: 'Watch TV',
+    emoji: '📺',
+    badge: 'Episodes',
+    color: '#e04f6e',
+    accent: '#fb7185',
+    description:
+      'Pull up a cozy wooden stump seat! Explore Bible Learners Kids TV animated stories, songs, and character adventures with Chloe.',
+    cameraPos: [8.8, 4.8, 12.6],
+    cameraTarget: [4.6, 1.8, 4.2],
+    anchor: [4.6, 4.7, 4.2],
+    verse: {
+      text: 'Let the little children come to me, and do not hinder them, for the kingdom of heaven belongs to such as these.',
+      ref: 'Matthew 19:14',
+    },
+    lesson: 'Learning Bible stories through fun animations helps kids remember God’s love forever.',
+    youtubeQuery: YOUTUBE_CHANNEL_URL,
+  },
+];
+
+export const OVERVIEW_CAMERA = {
+  position: [0.5, 11.2, 22.8],
+  target: [0, 1.4, 0],
+};
+
+export const MEMORY_VERSES = [
+  {
+    topic: 'Kindness',
+    emoji: '💛',
+    color: '#f59e0b',
+    text: 'Be kind and compassionate to one another, forgiving each other.',
+    ref: 'Ephesians 4:32',
+    tip: 'Try saying one encouraging thing to someone in your family today!',
+  },
+  {
+    topic: 'Gratitude',
+    emoji: '🌻',
+    color: '#ea580c',
+    text: 'Give thanks to the Lord, for he is good; his love endures forever.',
+    ref: 'Psalm 107:1',
+    tip: 'Can you name 3 happy things you are thankful for right now?',
+  },
+  {
+    topic: 'Courage',
+    emoji: '🦁',
+    color: '#8b5cf6',
+    text: 'When I am afraid, I put my trust in you.',
+    ref: 'Psalm 56:3',
+    tip: 'Whenever something feels scary, take a deep breath and remember God is with you.',
+  },
+  {
+    topic: 'Obedience',
+    emoji: '🌿',
+    color: '#10b981',
+    text: 'Children, obey your parents in everything, for this pleases the Lord.',
+    ref: 'Colossians 3:20',
+    tip: 'Listening right away with a cheerful heart brings joy to everyone at home!',
+  },
+  {
+    topic: 'Prayer',
+    emoji: '🙏',
+    color: '#0ea5e9',
+    text: 'Do not be anxious about anything, but in every situation, by prayer and petition, present your requests to God.',
+    ref: 'Philippians 4:6',
+    tip: 'You can talk to God anytime — just like talking to your very best friend.',
+  },
+];
+
+export const VIRTUE_LANTERNS = [
+  {
+    id: 'kindness',
+    name: 'Kindness',
+    color: '#fbbf24',
+    emoji: '✨',
+    prayer: 'Dear God, help my hands be gentle, my words be sweet, and my heart be quick to help others today. Amen.',
+    challenge: 'Share a smile, a toy, or a helping hand with someone today.',
+  },
+  {
+    id: 'gratitude',
+    name: 'Gratitude',
+    color: '#fb7185',
+    emoji: '💖',
+    prayer: 'Thank You, God, for my family, my food, the sunny sky, and all the fun things I get to enjoy. Amen.',
+    challenge: 'Say "thank you" three extra times today with a big smile.',
+  },
+  {
+    id: 'obedience',
+    name: 'Obedience',
+    color: '#34d399',
+    emoji: '🌱',
+    prayer: 'Lord, give me ears that listen well and a happy heart that loves to obey. Amen.',
+    challenge: 'Tidy up your favorite space the very first time you are asked.',
+  },
+  {
+    id: 'courage',
+    name: 'Courage',
+    color: '#c084fc',
+    emoji: '🦋',
+    prayer: 'Father, thank You for staying close to me so I can be brave even when something is new. Amen.',
+    challenge: 'Try something new today knowing God is right beside you.',
+  },
+  {
+    id: 'prayer',
+    name: 'Prayer',
+    color: '#38bdf8',
+    emoji: '🕊️',
+    prayer: 'Jesus, thank You for always hearing me. Please bless my family, friends, and everyone around the world. Amen.',
+    challenge: 'Say a short morning or bedtime prayer for someone you love.',
+  },
+];
+
+export const HARP_NOTES = [
+  { note: 'C', label: 'Do', freq: 261.63, color: '#fb7185', verseWord: 'Praise' },
+  { note: 'D', label: 'Re', freq: 293.66, color: '#fb923c', verseWord: 'the' },
+  { note: 'E', label: 'Mi', freq: 329.63, color: '#fbbf24', verseWord: 'Lord' },
+  { note: 'G', label: 'Sol', freq: 392.0, color: '#34d399', verseWord: 'with' },
+  { note: 'A', label: 'La', freq: 440.0, color: '#38bdf8', verseWord: 'joyful' },
+  { note: 'C2', label: 'Do+', freq: 523.25, color: '#c084fc', verseWord: 'songs!' },
+];
+
+export const TV_EPISODES = [
+  {
+    id: 'obedience-heroes',
+    title: 'Bible Stories About Obedience for Kids | Noah, Abraham, Samuel & Jonah',
+    tag: 'Full Episode',
+    color: '#2596be',
+    emoji: '🌈',
+    summary:
+      'Watch how Noah, Abraham, Samuel, and Jonah trusted and obeyed God even when it seemed hard!',
+    videoId: '_rPqFhxYe68',
+    isShort: false,
+    url: 'https://youtu.be/_rPqFhxYe68?si=fyZ-SLZSmKUUVkCI',
+  },
+  {
+    id: 'baby-jesus',
+    title: 'Chloe, Where Is Baby Jesus? | The True Meaning of Christmas',
+    tag: 'Short Story',
+    color: '#e04f6e',
+    emoji: '🎄',
+    summary:
+      'Join Chloe as she discovers the true meaning and joy of Christmas — celebrating Baby Jesus!',
+    videoId: 'gVqF91CE86M',
+    isShort: true,
+    url: 'https://youtube.com/shorts/gVqF91CE86M?si=aC-A8FhQEt2J-0mq',
+  },
+  {
+    id: 'teach-me-pray',
+    title: 'Jesus, Teach Me How to Pray!',
+    tag: 'Short Story',
+    color: '#0ea5e9',
+    emoji: '🙏',
+    summary:
+      'A sweet animated Bible lesson showing kids how to talk to Jesus anytime in prayer.',
+    videoId: '94e9aKoW8sc',
+    isShort: true,
+    url: 'https://youtube.com/shorts/94e9aKoW8sc?si=JMQsEOOxInQLvG13',
+  },
+  {
+    id: 'chloe-mommy-calling',
+    title: 'Chloe, Mommy Is Calling You! | A Bible Story About Obedience',
+    tag: 'Short Story',
+    color: '#10b981',
+    emoji: '💛',
+    summary:
+      'A fun, relatable family story with Chloe about listening right away with a cheerful heart.',
+    videoId: 'aoeC6ppvXOI',
+    isShort: true,
+    url: 'https://youtube.com/shorts/aoeC6ppvXOI?si=C_jYnF-M4gXs1PnZ',
+  },
+  {
+    id: 'obedience-with-jesus',
+    title: 'Learning Obedience With Jesus',
+    tag: 'Short Story',
+    color: '#8b5cf6',
+    emoji: '✨',
+    summary:
+      'A bright bite-sized video helping young hearts understand what loving obedience looks like.',
+    videoId: 'ecX6-lwvLtA',
+    isShort: true,
+    url: 'https://youtube.com/shorts/ecX6-lwvLtA?si=pAm0mISI1HoGqzp6',
+  },
+];
+
+export const SKY_MODES = [
+  { id: 'day', label: 'Day', emoji: '☀️' },
+  { id: 'sunset', label: 'Golden', emoji: '🌅' },
+  { id: 'night', label: 'Bedtime', emoji: '🌙' },
+];
