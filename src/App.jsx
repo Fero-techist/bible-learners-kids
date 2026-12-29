@@ -188,13 +188,10 @@ export default function App() {
           className={`brand-pill ${isNight ? "glass--night" : ""}`}
           title="Visit Bible Learners Kids TV on YouTube"
         >
-          <span
-            className="brand-logo"
-            aria-hidden="true"
-          >
+          <span className="brand-logo">
             <img
-              className="brand-logo"
-              src="logo.png"
+              className="brand-logo__img"
+              src="/logo.png"
               alt="Bible Learners Kids TV"
             />
           </span>
