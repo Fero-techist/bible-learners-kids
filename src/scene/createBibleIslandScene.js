@@ -1349,6 +1349,138 @@ export function createBibleIslandScene(container, callbacks = {}) {
     }
   }
 
+  // --- CASCADING WATERFALL (flows off island edge from Noah's Ark cove) ---
+  const waterfallGroup = new THREE.Group();
+  waterfallGroup.position.set(-9.45, 0.34, 4.95);
+  waterfallGroup.rotation.y = Math.atan2(-9.45, 4.95);
+
+  const fallMat = makeMat('#4cc9f0', {
+    roughness: 0.18,
+    emissive: '#38bdf8',
+    emissiveIntensity: 0.2,
+    transparent: true,
+    opacity: 0.85,
+  });
+  const lipStream = new THREE.Mesh(new RoundedBoxGeometry(2.15, 0.18, 2.3, 2, 0.08), fallMat);
+  lipStream.position.set(0, 0.04, -0.75);
+  waterfallGroup.add(lipStream);
+
+  const fallCurtain = new THREE.Mesh(new RoundedBoxGeometry(1.9, 6.8, 0.36, 3, 0.14), fallMat);
+  fallCurtain.position.set(0, -3.28, 0.32);
+  fallCurtain.rotation.x = 0.08;
+  waterfallGroup.add(fallCurtain);
+
+  // Animated falling foam droplets
+  const foamDrops = [];
+  const foamMat = makeMat('#e9faff', {
+    roughness: 0.3,
+    emissive: '#ffffff',
+    emissiveIntensity: 0.25,
+    transparent: true,
+    opacity: 0.82,
+  });
+  for (let i = 0; i < 10; i++) {
+    const drop = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.65, 0.18), foamMat);
+    drop.userData.x = (Math.random() - 0.5) * 1.4;
+    drop.userData.speed = 2.6 + Math.random() * 1.4;
+    drop.userData.offset = Math.random() * 6.4;
+    waterfallGroup.add(drop);
+    foamDrops.push(drop);
+  }
+
+  // Bubbling mist puffs at waterfall rim and bottom
+  const mistPuffs = [];
+  [
+    [-0.55, 0.05, 0.35, 0.38],
+    [0.0, 0.08, 0.42, 0.44],
+    [0.55, 0.05, 0.32, 0.36],
+    [-0.65, -6.5, 0.6, 0.72],
+    [0.0, -6.65, 0.68, 0.92],
+    [0.7, -6.48, 0.56, 0.7],
+  ].forEach(([mx, my, mz, r], idx) => {
+    const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), foamMat);
+    puff.position.set(mx, my, mz);
+    puff.userData.baseR = r;
+    puff.userData.phase = idx * 0.9;
+    waterfallGroup.add(puff);
+    mistPuffs.push(puff);
+  });
+  islandGroup.add(waterfallGroup);
+
+  // --- GLOWING BEDTIME FIREFLIES ---
+  const fireflies = [];
+  const fireflyGeo = new THREE.SphereGeometry(0.065, 8, 8);
+  for (let i = 0; i < 24; i++) {
+    const ffMat = new THREE.MeshBasicMaterial({
+      color: i % 2 === 0 ? '#ffe66d' : '#fff3b0',
+      transparent: true,
+      opacity: 0,
+    });
+    const ff = new THREE.Mesh(fireflyGeo, ffMat);
+    const angle = (i / 24) * Math.PI * 2;
+    const rad = 2.4 + (i % 5) * 1.65;
+    ff.userData = {
+      baseX: Math.cos(angle) * rad,
+      baseY: 1.4 + (i % 4) * 0.85,
+      baseZ: Math.sin(angle) * rad,
+      phase: i * 1.13,
+      speed: 0.7 + (i % 3) * 0.32,
+      mat: ffMat,
+    };
+    islandGroup.add(ff);
+    fireflies.push(ff);
+  }
+
+  // --- FLUTTERING COLORFUL BUTTERFLIES (Day & Golden Hour) ---
+  const butterflies = [];
+  const bColors = ['#ff8fab', '#ffd166', '#a855f7', '#38bdf8', '#fb923c'];
+  bColors.forEach((col, i) => {
+    const bGroup = new THREE.Group();
+    const wMat = makeMat(col, {
+      roughness: 0.35,
+      emissive: col,
+      emissiveIntensity: 0.25,
+      side: THREE.DoubleSide,
+    });
+    const wingGeo = new THREE.CircleGeometry(0.14, 10);
+    wingGeo.scale(1.15, 0.82, 1);
+    const wL = new THREE.Mesh(wingGeo, wMat);
+    wL.position.x = -0.11;
+    const wR = new THREE.Mesh(wingGeo, wMat);
+    wR.position.x = 0.11;
+    bGroup.add(wL, wR);
+    bGroup.userData = {
+      wL,
+      wR,
+      centerX: (i - 2) * 2.4,
+      centerZ: i % 2 === 0 ? 1.8 : -2.1,
+      radius: 1.4 + (i % 3) * 0.55,
+      baseY: 2.0 + (i % 3) * 0.45,
+      phase: i * 1.4,
+      speed: 0.55 + (i % 3) * 0.18,
+    };
+    islandGroup.add(bGroup);
+    butterflies.push(bGroup);
+  });
+
+  // --- ACTIVE LANDMARK GLOW HALO RING ---
+  const haloMat = new THREE.MeshBasicMaterial({
+    color: '#ffe066',
+    transparent: true,
+    opacity: 0,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  const haloRing = new THREE.Mesh(new THREE.RingGeometry(2.55, 2.95, 40), haloMat);
+  haloRing.rotation.x = -Math.PI / 2;
+  haloRing.position.y = 0.62;
+  islandGroup.add(haloRing);
+  let selectedId = null;
+
+  function setSelectedLandmark(landmarkId) {
+    selectedId = landmarkId || null;
+  }
+
   // --- HARP STRING PULSE ---
   let harpPulse = 0;
   function pulseHarp(noteIndex = 0) {
@@ -1563,6 +1695,63 @@ export function createBibleIslandScene(container, callbacks = {}) {
       c.mat.color.lerp(preset.cloudColor, lerpRate);
     });
 
+    // Waterfall droplets & mist puff breathing
+    foamDrops.forEach((drop) => {
+      const yCycle = ((elapsed * drop.userData.speed + drop.userData.offset) % 6.4);
+      drop.position.set(drop.userData.x, -yCycle - 0.1, 0.56 + yCycle * 0.06);
+      drop.scale.y = 0.7 + Math.sin(yCycle * 1.4) * 0.35;
+    });
+    mistPuffs.forEach((puff) => {
+      const s = 0.92 + Math.sin(elapsed * 2.2 + puff.userData.phase) * 0.14;
+      puff.scale.setScalar(s);
+    });
+
+    // Fireflies (glow warmly at Golden Hour & Bedtime Night!)
+    const ffVisibility = activeSky === 'night' ? 0.92 : activeSky === 'sunset' ? 0.45 : 0.0;
+    fireflies.forEach((ff) => {
+      const d = ff.userData;
+      ff.position.set(
+        d.baseX + Math.sin(elapsed * d.speed + d.phase) * 0.95,
+        d.baseY + Math.sin(elapsed * d.speed * 1.3 + d.phase) * 0.55,
+        d.baseZ + Math.cos(elapsed * d.speed * 0.9 + d.phase) * 0.95
+      );
+      const twinkle = 0.45 + 0.55 * Math.sin(elapsed * 3.8 + d.phase * 2);
+      d.mat.opacity += (ffVisibility * twinkle - d.mat.opacity) * Math.min(dt * 4, 1);
+      ff.visible = d.mat.opacity > 0.03;
+    });
+
+    // Butterflies (flutter happily during Day & Golden Hour!)
+    const bActive = activeSky !== 'night';
+    butterflies.forEach((bf) => {
+      bf.visible = bActive;
+      if (!bActive) return;
+      const d = bf.userData;
+      const ang = elapsed * d.speed + d.phase;
+      const nx = d.centerX + Math.cos(ang) * d.radius;
+      const nz = d.centerZ + Math.sin(ang * 2) * (d.radius * 0.55);
+      bf.position.set(nx, d.baseY + Math.sin(elapsed * 2.4 + d.phase) * 0.32, nz);
+      bf.rotation.y = Math.atan2(-Math.sin(ang) * d.radius, Math.cos(ang * 2) * d.radius * 1.1);
+      const flap = Math.sin(elapsed * 18 + d.phase) * 0.85;
+      d.wL.rotation.y = flap;
+      d.wR.rotation.y = -flap;
+    });
+
+    // Active landmark glowing halo ring
+    const focusId = selectedId || hoveredId;
+    if (focusId && interactiveGroups[focusId]) {
+      const g = interactiveGroups[focusId];
+      const lm = LANDMARKS.find((l) => l.id === focusId);
+      haloRing.position.x += (g.position.x - haloRing.position.x) * Math.min(dt * 8, 1);
+      haloRing.position.z += (g.position.z - haloRing.position.z) * Math.min(dt * 8, 1);
+      haloRing.position.y = Math.max(0.56, g.position.y + 0.14);
+      if (lm) haloMat.color.lerp(new THREE.Color(lm.accent || '#ffe066'), Math.min(dt * 6, 1));
+      const pulse = 1 + Math.sin(elapsed * 3.2) * 0.06;
+      haloRing.scale.setScalar(pulse);
+      haloMat.opacity += (0.52 - haloMat.opacity) * Math.min(dt * 6, 1);
+    } else {
+      haloMat.opacity += (0 - haloMat.opacity) * Math.min(dt * 6, 1);
+    }
+
     // Celebration particles
     for (let i = celebrationParticles.length - 1; i >= 0; i--) {
       const p = celebrationParticles[i];
@@ -1620,6 +1809,7 @@ export function createBibleIslandScene(container, callbacks = {}) {
     focusLandmark,
     setSkyMode,
     setLitLanterns,
+    setSelectedLandmark,
     triggerCelebration,
     pulseHarp,
     dispose() {

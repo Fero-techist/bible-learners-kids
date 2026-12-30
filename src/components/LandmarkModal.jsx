@@ -36,6 +36,7 @@ export default function LandmarkModal({
   onToggleLantern,
   onPlayHarpNote,
   onCelebrate,
+  onEarnStar,
   onClose,
 }) {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
@@ -61,6 +62,7 @@ export default function LandmarkModal({
     if (idx === landmark.quiz.correctIndex) {
       playSparkleChime(soundEnabled);
       onCelebrate('ark');
+      onEarnStar?.('quiz_ark');
     } else {
       playSoftPop(soundEnabled);
     }
@@ -75,6 +77,7 @@ export default function LandmarkModal({
     playSparkleChime(soundEnabled);
     setVersesRead((prev) => ({ ...prev, [verseIdx]: true }));
     onCelebrate('bible');
+    onEarnStar?.('read_verse');
   };
 
   const handleLanternClick = (lantern) => {
@@ -92,11 +95,13 @@ export default function LandmarkModal({
     playHarpNote(note.freq, soundEnabled, 1.3);
     setLastHarpWord(`${note.label} — "${note.verseWord}"`);
     onPlayHarpNote(idx);
+    onEarnStar?.('play_harp');
   };
 
   const handlePlaySong = () => {
     playPraiseMelody(soundEnabled);
     onCelebrate('harp');
+    onEarnStar?.('play_harp');
     setLastHarpWord('♪ Praise the Lord with joyful songs! ♪');
     [0, 2, 3, 5, 4, 3, 2, 3].forEach((strIdx, i) => {
       window.setTimeout(() => onPlayHarpNote(strIdx), i * 170);
@@ -192,6 +197,7 @@ export default function LandmarkModal({
                 onClick={() => {
                   playSoftPop(soundEnabled);
                   setPlayingVideo(featuredEpisode);
+                  onEarnStar?.('watch_video');
                 }}
               >
                 <div className="episode-card__thumb">
@@ -478,6 +484,7 @@ export default function LandmarkModal({
                   onClick={() => {
                     playSoftPop(soundEnabled);
                     setPlayingVideo(ep);
+                    onEarnStar?.('watch_video');
                   }}
                 >
                   <div className="episode-card__thumb">
@@ -512,6 +519,7 @@ export default function LandmarkModal({
                   onClick={() => {
                     playSoftPop(soundEnabled);
                     setPlayingVideo(ep);
+                    onEarnStar?.('watch_video');
                   }}
                 >
                   <div className="short-card__thumb">

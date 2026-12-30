@@ -9,16 +9,34 @@ import {
   Moon,
   Sparkles,
   ExternalLink,
+  Star,
+  Share2,
+  Check,
 } from "lucide-react";
 import {
   LANDMARKS,
   SKY_MODES,
   YOUTUBE_CHANNEL_URL,
   VIRTUE_LANTERNS,
+  STAR_BADGES,
 } from "./data/bibleWorldData";
 import { createBibleIslandScene } from "./scene/createBibleIslandScene";
 import { playSoftPop, playSparkleChime } from "./utils/soundEffects";
 import LandmarkModal from "./components/LandmarkModal";
+import StarPassportModal from "./components/StarPassportModal";
+import MemoryMatchModal from "./components/MemoryMatchModal";
+
+const STARS_STORAGE_KEY = "bible_learners_stars_v1";
+
+function loadSavedStars() {
+  try {
+    const raw = window.localStorage.getItem(STARS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 const SKY_ICONS = {
   day: Sun,
@@ -39,11 +57,46 @@ export default function App() {
   const [litLanterns, setLitLanterns] = useState(["kindness"]);
   const [showWelcomeHint, setShowWelcomeHint] = useState(true);
   const [sceneReady, setSceneReady] = useState(false);
+  const [earnedStars, setEarnedStars] = useState(loadSavedStars);
+  const [passportOpen, setPassportOpen] = useState(false);
+  const [gameOpen, setGameOpen] = useState(false);
+  const [toastMsg, setToastMsg] = useState(null);
+  const [copiedShare, setCopiedShare] = useState(false);
+  const toastTimerRef = useRef(null);
 
   const soundEnabledRef = useRef(soundEnabled);
   useEffect(() => {
     soundEnabledRef.current = soundEnabled;
   }, [soundEnabled]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STARS_STORAGE_KEY, JSON.stringify(earnedStars));
+    } catch {
+      // Ignore storage quota errors in private browsing
+    }
+  }, [earnedStars]);
+
+  const showToast = useCallback((msg) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 2900);
+  }, []);
+
+  const earnStar = useCallback(
+    (badgeId) => {
+      setEarnedStars((prev) => {
+        if (prev.includes(badgeId)) return prev;
+        const badge = STAR_BADGES.find((b) => b.id === badgeId);
+        if (badge) {
+          showToast(`${badge.emoji} New Star: ${badge.title}!`);
+          playSparkleChime(soundEnabledRef.current);
+        }
+        return [...prev, badgeId];
+      });
+    },
+    [showToast]
+  );
 
   const handleUpdateLabels = useCallback((projected) => {
     for (const lm of LANDMARKS) {
@@ -70,6 +123,9 @@ export default function App() {
         playSoftPop(soundEnabledRef.current);
         setActiveLandmarkId(id);
         setShowWelcomeHint(false);
+        if (["ark", "bible", "tree", "harp"].includes(id)) {
+          earnStar(`visit_${id}`);
+        }
       },
       onHoverLandmark: (id) => {
         setHoveredLandmarkId(id);
@@ -82,10 +138,11 @@ export default function App() {
     setSceneReady(true);
 
     return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
       api.dispose();
       sceneApiRef.current = null;
     };
-  }, [handleUpdateLabels]);
+  }, [handleUpdateLabels, earnStar]);
 
   useEffect(() => {
     sceneApiRef.current?.setSkyMode(skyMode);
@@ -93,11 +150,20 @@ export default function App() {
 
   useEffect(() => {
     sceneApiRef.current?.setLitLanterns(litLanterns);
-  }, [litLanterns]);
+    if (litLanterns.length >= VIRTUE_LANTERNS.length) {
+      earnStar("all_lanterns");
+    }
+  }, [litLanterns, earnStar]);
+
+  useEffect(() => {
+    sceneApiRef.current?.setSelectedLandmark(activeLandmarkId);
+  }, [activeLandmarkId]);
 
   const handleSelectLandmark = (id) => {
     playSoftPop(soundEnabled);
     setShowWelcomeHint(false);
+    setPassportOpen(false);
+    setGameOpen(false);
     if (id === "overview") {
       setActiveLandmarkId(null);
       sceneApiRef.current?.focusLandmark("overview");
@@ -105,6 +171,9 @@ export default function App() {
     }
     setActiveLandmarkId(id);
     sceneApiRef.current?.focusLandmark(id);
+    if (["ark", "bible", "tree", "harp"].includes(id)) {
+      earnStar(`visit_${id}`);
+    }
   };
 
   const handleToggleLantern = (lanternId) => {
@@ -123,6 +192,40 @@ export default function App() {
 
   const handleSkyChange = (mode) => {
     setSkyMode(mode);
+    playSoftPop(soundEnabled);
+    if (mode === "night") {
+      earnStar("bedtime_sky");
+    }
+  };
+
+  const handleShare = async () => {
+    playSoftPop(soundEnabled);
+    const shareData = {
+      title: "Bible Learners Kids — Interactive 3D Bible World",
+      text: "Explore Noah's Ark, light virtue lanterns, play the golden harp, and watch Bible Learners Kids TV!",
+      url: window.location.href,
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch {
+        // User cancelled or share unsupported — fall through to clipboard
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedShare(true);
+      showToast("🔗 Link copied! Share it with friends & families!");
+      window.setTimeout(() => setCopiedShare(false), 2000);
+    } catch {
+      showToast("Copy the link from your browser bar to share!");
+    }
+  };
+
+  const handleResetStars = () => {
+    setEarnedStars([]);
+    setLitLanterns(["kindness"]);
     playSoftPop(soundEnabled);
   };
 
@@ -246,6 +349,30 @@ export default function App() {
           </button>
 
           <button
+            className="star-hud-btn"
+            onClick={() => {
+              playSoftPop(soundEnabled);
+              setPassportOpen(true);
+            }}
+            title="Open My Star Passport"
+            aria-label={`Open Star Passport: ${earnedStars.length} of ${STAR_BADGES.length} stars`}
+          >
+            <Star size={15} fill="#f59e0b" color="#d97706" />
+            <span>
+              {earnedStars.length}/{STAR_BADGES.length}
+            </span>
+          </button>
+
+          <button
+            className="hud-icon-btn"
+            onClick={handleShare}
+            title="Share Bible Learners Kids"
+            aria-label="Share Bible Learners Kids"
+          >
+            {copiedShare ? <Check size={15} color="#16a34a" /> : <Share2 size={15} />}
+          </button>
+
+          <button
             className={`hud-icon-btn ${soundEnabled ? "hud-icon-btn--on" : ""}`}
             onClick={handleToggleSound}
             title={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
@@ -282,7 +409,40 @@ export default function App() {
         onToggleLantern={handleToggleLantern}
         onPlayHarpNote={handlePlayHarpNote}
         onCelebrate={handleCelebrate}
+        onEarnStar={earnStar}
         onClose={() => handleSelectLandmark("overview")}
+      />
+
+      {/* Star Earned / Share Toast */}
+      {toastMsg && (
+        <div
+          className={`star-toast ${isNight ? "star-toast--night" : ""}`}
+          role="status"
+          aria-live="polite"
+        >
+          {toastMsg}
+        </div>
+      )}
+
+      {/* Star Rewards Passport Modal */}
+      <StarPassportModal
+        open={passportOpen}
+        isNight={isNight}
+        earnedStars={earnedStars}
+        onClose={() => setPassportOpen(false)}
+        onReset={handleResetStars}
+      />
+
+      {/* Bible Memory Match Mini-Game Modal */}
+      <MemoryMatchModal
+        open={gameOpen}
+        isNight={isNight}
+        soundEnabled={soundEnabled}
+        onWin={() => {
+          earnStar("memory_champ");
+          sceneApiRef.current?.triggerCelebration("bible");
+        }}
+        onClose={() => setGameOpen(false)}
       />
 
       {/* Bottom Quick-Jump Dock */}
@@ -301,7 +461,7 @@ export default function App() {
           </button>
 
           {LANDMARKS.map((lm) => {
-            const active = activeLandmarkId === lm.id;
+            const active = activeLandmarkId === lm.id && !gameOpen;
             return (
               <button
                 key={lm.id}
@@ -327,6 +487,22 @@ export default function App() {
               </button>
             );
           })}
+
+          <button
+            className={`dock-btn ${gameOpen ? "dock-btn--active" : ""}`}
+            onClick={() => {
+              playSoftPop(soundEnabled);
+              setShowWelcomeHint(false);
+              setPassportOpen(false);
+              setGameOpen(true);
+            }}
+            style={{ "--dock-color": "#f59e0b" }}
+          >
+            <span className="dock-emoji" aria-hidden="true">
+              🎮
+            </span>
+            <span>Game</span>
+          </button>
         </div>
       </nav>
     </div>

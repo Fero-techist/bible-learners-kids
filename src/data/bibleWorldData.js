@@ -302,3 +302,68 @@ export const SKY_MODES = [
   { id: 'sunset', label: 'Golden', emoji: '🌅' },
   { id: 'night', label: 'Bedtime', emoji: '🌙' },
 ];
+
+export const STAR_BADGES = [
+  { id: 'visit_ark', title: 'Ark Explorer', emoji: '🌈', hint: "Visit Noah's Ark" },
+  { id: 'quiz_ark', title: 'Rainbow Quiz Star', emoji: '🏆', hint: "Pass Noah's Ark quiz" },
+  { id: 'visit_bible', title: 'Word Seeker', emoji: '📖', hint: 'Open the Story Bible' },
+  { id: 'read_verse', title: 'Verse Keeper', emoji: '💛', hint: 'Tap "I Read It!" on a verse' },
+  { id: 'visit_tree', title: 'Lantern Friend', emoji: '🏮', hint: 'Visit the Virtue Tree' },
+  { id: 'all_lanterns', title: 'Bright Light', emoji: '✨', hint: 'Light all 5 Virtue Lanterns' },
+  { id: 'visit_harp', title: 'Worship Explorer', emoji: '🎵', hint: 'Visit Worship Hill' },
+  { id: 'play_harp', title: 'Praise Musician', emoji: '🎶', hint: 'Play the Golden Harp' },
+  { id: 'watch_video', title: 'Kids TV Fan', emoji: '📺', hint: 'Play any video or Short' },
+  { id: 'bedtime_sky', title: 'Night Sky Star', emoji: '🌙', hint: 'Switch to Bedtime Night sky' },
+  { id: 'memory_champ', title: 'Memory Champion', emoji: '🎮', hint: 'Win Bible Memory Match' },
+];
+
+export const MEMORY_GAME_PAIRS = [
+  {
+    id: 'ark',
+    emoji: '🌈',
+    label: "Noah's Ark",
+    lesson: 'God keeps every promise!',
+    ref: 'Genesis 9:13',
+    color: '#2596be',
+  },
+  {
+    id: 'jesus',
+    emoji: '⭐',
+    label: 'Baby Jesus',
+    lesson: 'God gave us His greatest gift!',
+    ref: 'Luke 2:11',
+    color: '#e04f6e',
+  },
+  {
+    id: 'prayer',
+    emoji: '🙏',
+    label: 'Prayer',
+    lesson: 'Talk to Jesus anytime!',
+    ref: 'Philippians 4:6',
+    color: '#0ea5e9',
+  },
+  {
+    id: 'harp',
+    emoji: '🎵',
+    label: 'Golden Harp',
+    lesson: 'Praise the Lord with joy!',
+    ref: 'Psalm 98:4',
+    color: '#8b5cf6',
+  },
+  {
+    id: 'dove',
+    emoji: '🕊️',
+    label: 'Peace Dove',
+    lesson: 'God brings peace and hope!',
+    ref: 'Genesis 8:11',
+    color: '#10b981',
+  },
+  {
+    id: 'lantern',
+    emoji: '🏮',
+    label: 'Virtue Lantern',
+    lesson: 'Let your kindness shine bright!',
+    ref: 'Matthew 5:16',
+    color: '#f59e0b',
+  },
+];
