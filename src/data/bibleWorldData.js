@@ -132,11 +132,53 @@ export const LANDMARKS = [
     lesson: 'Learning Bible stories through fun animations helps kids remember God’s love forever.',
     youtubeQuery: YOUTUBE_CHANNEL_URL,
   },
+  {
+    id: 'nativity',
+    label: 'Nativity Hill',
+    shortLabel: 'Nativity',
+    emoji: '⭐',
+    badge: 'Christmas & Game',
+    color: '#d97706',
+    accent: '#fde047',
+    description:
+      'Visit the cozy floating hill of Bethlehem! See the glowing Star shining right above Baby Jesus in the wooden manger, then play the Follow-the-Star Gift Game!',
+    cameraPos: [20.5, 6.2, 8.2],
+    cameraTarget: [17.4, 1.9, -2.5],
+    anchor: [17.4, 6.4, -2.5],
+    verse: {
+      text: 'Today in the town of David a Savior has been born to you; he is the Messiah, the Lord.',
+      ref: 'Luke 2:11',
+    },
+    lesson: 'Jesus is God’s greatest gift of love, joy, and peace for the whole world!',
+    featuredVideoId: 'gVqF91CE86M',
+    youtubeQuery: 'https://youtube.com/shorts/gVqF91CE86M?si=aC-A8FhQEt2J-0mq',
+  },
+  {
+    id: 'jonah',
+    label: "Jonah's Cove",
+    shortLabel: 'Jonah',
+    emoji: '🐋',
+    badge: 'Ocean & Game',
+    color: '#0284c7',
+    accent: '#38bdf8',
+    description:
+      'Sail across to the splashy floating ocean island! Meet the friendly smiling Big Fish spouting water into the sky, and guide Jonah safely to Nineveh!',
+    cameraPos: [-21.8, 5.8, 7.6],
+    cameraTarget: [-17.2, 1.6, -3.2],
+    anchor: [-17.2, 5.6, -3.2],
+    verse: {
+      text: 'In my distress I called to the Lord, and he answered me.',
+      ref: 'Jonah 2:2',
+    },
+    lesson: 'God always gives us second chances when we listen, pray, and choose to obey!',
+    featuredVideoId: '_rPqFhxYe68',
+    youtubeQuery: 'https://youtu.be/_rPqFhxYe68?si=fyZ-SLZSmKUUVkCI',
+  },
 ];
 
 export const OVERVIEW_CAMERA = {
-  position: [0.5, 11.2, 22.8],
-  target: [0, 1.4, 0],
+  position: [0.5, 13.8, 32.8],
+  target: [0, 1.3, -1.2],
 };
 
 export const MEMORY_VERSES = [
@@ -315,6 +357,56 @@ export const STAR_BADGES = [
   { id: 'watch_video', title: 'Kids TV Fan', emoji: '📺', hint: 'Play any video or Short' },
   { id: 'bedtime_sky', title: 'Night Sky Star', emoji: '🌙', hint: 'Switch to Bedtime Night sky' },
   { id: 'memory_champ', title: 'Memory Champion', emoji: '🎮', hint: 'Win Bible Memory Match' },
+  { id: 'star_follower', title: 'Star Follower', emoji: '⭐', hint: 'Complete Nativity Gift Game' },
+  { id: 'brave_helper', title: 'Brave Helper', emoji: '🐋', hint: 'Guide Jonah to Nineveh' },
+];
+
+export const NATIVITY_GIFTS = [
+  {
+    id: 'gold',
+    emoji: '👑',
+    name: 'Gold',
+    meaning: 'For Jesus, our true King!',
+    color: '#f59e0b',
+  },
+  {
+    id: 'frankincense',
+    emoji: '✨',
+    name: 'Frankincense',
+    meaning: 'A sweet scent for worship & prayer!',
+    color: '#0ea5e9',
+  },
+  {
+    id: 'myrrh',
+    emoji: '💜',
+    name: 'Myrrh',
+    meaning: 'A precious spice showing God’s deep love!',
+    color: '#8b5cf6',
+  },
+];
+
+export const JONAH_STEPS = [
+  {
+    prompt: 'God asks Jonah to go tell the city of Nineveh about His love. What should Jonah do?',
+    choices: [
+      { label: 'Sail toward Nineveh & obey God', right: true, note: 'Yes! Listening cheerfully makes God smile!' },
+      { label: 'Run away and hide on a boat', right: false, note: 'Uh oh! A storm starts rolling in — try listening to God!' },
+    ],
+  },
+  {
+    prompt: 'Inside the big fish, Jonah feels scared and sorry. What can he do first?',
+    choices: [
+      { label: 'Say a prayer to God for help', right: true, note: 'Wonderful! God hears every prayer, even in the ocean!' },
+      { label: 'Stay grumpy in the dark', right: false, note: 'Talking to God helps us feel brave and hopeful — try again!' },
+    ],
+  },
+  {
+    prompt: 'The whale splashes Jonah safely onto the sunny beach! Now what?',
+    choices: [
+      { label: 'Share God’s love with Nineveh!', right: true, note: 'Splash! Hooray! The whole city learned about God’s kindness!' },
+      { label: 'Take another nap in the sand', right: false, note: 'Nineveh is waiting to hear the good news — let’s go!' },
+    ],
+  },
 ];
 
 export const MEMORY_GAME_PAIRS = [

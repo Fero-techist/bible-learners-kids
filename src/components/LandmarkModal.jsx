@@ -16,6 +16,8 @@ import {
   VIRTUE_LANTERNS,
   HARP_NOTES,
   TV_EPISODES,
+  NATIVITY_GIFTS,
+  JONAH_STEPS,
   YOUTUBE_CHANNEL_URL,
   YOUTUBE_VIDEOS_URL,
   YOUTUBE_SHORTS_URL,
@@ -45,6 +47,11 @@ export default function LandmarkModal({
   const [lastHarpWord, setLastHarpWord] = useState('Tap the strings to play!');
   const [versesRead, setVersesRead] = useState({});
   const [playingVideo, setPlayingVideo] = useState(null);
+  const [placedGifts, setPlacedGifts] = useState([]);
+  const [activeGift, setActiveGift] = useState(null);
+  const [jonahStage, setJonahStage] = useState(0);
+  const [jonahNote, setJonahNote] = useState(null);
+  const [jonahWrong, setJonahWrong] = useState(false);
 
   if (!landmark) return null;
 
@@ -106,6 +113,45 @@ export default function LandmarkModal({
     [0, 2, 3, 5, 4, 3, 2, 3].forEach((strIdx, i) => {
       window.setTimeout(() => onPlayHarpNote(strIdx), i * 170);
     });
+  };
+
+  const handlePlaceGift = (gift) => {
+    setActiveGift(gift);
+    if (!placedGifts.includes(gift.id)) {
+      const next = [...placedGifts, gift.id];
+      setPlacedGifts(next);
+      if (next.length >= NATIVITY_GIFTS.length) {
+        playPraiseMelody(soundEnabled);
+        onCelebrate('nativity');
+        onEarnStar?.('star_follower');
+      } else {
+        playSparkleChime(soundEnabled);
+        onCelebrate('nativity');
+      }
+    } else {
+      playSoftPop(soundEnabled);
+    }
+  };
+
+  const handleJonahChoice = (choice) => {
+    setJonahNote(choice.note);
+    if (choice.right) {
+      setJonahWrong(false);
+      const nextStage = jonahStage + 1;
+      if (nextStage >= JONAH_STEPS.length) {
+        setJonahStage(nextStage);
+        playPraiseMelody(soundEnabled);
+        onCelebrate('jonah');
+        onEarnStar?.('brave_helper');
+      } else {
+        setJonahStage(nextStage);
+        playSparkleChime(soundEnabled);
+        onCelebrate('jonah');
+      }
+    } else {
+      setJonahWrong(true);
+      playSoftPop(soundEnabled);
+    }
   };
 
   return (
@@ -535,6 +581,128 @@ export default function LandmarkModal({
                 </button>
               ))}
             </div>
+          </section>
+        )}
+
+        {/* === NATIVITY HILL: FOLLOW-THE-STAR GIFT GAME === */}
+        {landmark.id === 'nativity' && (
+          <section className="activity-panel">
+            <div className="activity-header-row">
+              <h3 className="activity-title">
+                <Sparkles size={16} /> Follow the Star Gift Game
+              </h3>
+              <span className="pill-counter">
+                {placedGifts.length} / {NATIVITY_GIFTS.length} gifts
+              </span>
+            </div>
+            <p className="quiz-question">
+              Tap each gift the Wise Men brought to Baby Jesus!
+            </p>
+            <div className="gift-grid">
+              {NATIVITY_GIFTS.map((gift) => {
+                const placed = placedGifts.includes(gift.id);
+                return (
+                  <button
+                    key={gift.id}
+                    type="button"
+                    className={`gift-tile ${placed ? 'gift-tile--placed' : ''}`}
+                    style={{ '--gift-color': gift.color }}
+                    onClick={() => handlePlaceGift(gift)}
+                  >
+                    <span className="gift-tile__emoji" aria-hidden="true">
+                      {gift.emoji}
+                    </span>
+                    <strong className="gift-tile__name">{gift.name}</strong>
+                    <span className="gift-tile__state">
+                      {placed ? 'Given! ✓' : 'Tap to give'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            {activeGift && (
+              <div
+                className="prayer-box"
+                style={{ '--lantern-color': activeGift.color }}
+              >
+                <div className="prayer-box__head">
+                  {activeGift.emoji} {activeGift.name}
+                </div>
+                <p className="prayer-box__text">{activeGift.meaning}</p>
+              </div>
+            )}
+            {placedGifts.length >= NATIVITY_GIFTS.length && (
+              <p className="quiz-feedback quiz-feedback--good">
+                🌟 Hooray! You celebrated Baby Jesus and earned the Star Follower badge!
+              </p>
+            )}
+          </section>
+        )}
+
+        {/* === JONAH'S COVE: GUIDE JONAH TO NINEVEH GAME === */}
+        {landmark.id === 'jonah' && (
+          <section className="activity-panel">
+            <div className="activity-header-row">
+              <h3 className="activity-title">
+                <Sparkles size={16} /> Help Jonah Reach Nineveh!
+              </h3>
+              <span className="pill-counter">
+                Step {Math.min(jonahStage + 1, JONAH_STEPS.length)} / {JONAH_STEPS.length}
+              </span>
+            </div>
+
+            <div className="jonah-track" aria-label="Journey progress">
+              <span className={`jonah-stop ${jonahStage >= 0 ? 'jonah-stop--on' : ''}`}>🚢</span>
+              <span className="jonah-line" />
+              <span className={`jonah-stop ${jonahStage >= 1 ? 'jonah-stop--on' : ''}`}>🐋</span>
+              <span className="jonah-line" />
+              <span className={`jonah-stop ${jonahStage >= 2 ? 'jonah-stop--on' : ''}`}>🙏</span>
+              <span className="jonah-line" />
+              <span className={`jonah-stop ${jonahStage >= 3 ? 'jonah-stop--on' : ''}`}>🏖️</span>
+            </div>
+
+            {jonahStage >= JONAH_STEPS.length ? (
+              <div className="scenario-win">
+                <p className="quiz-feedback quiz-feedback--good">
+                  🎉 Splash! Jonah obeyed God and shared His love with Nineveh! You earned the Brave Helper star!
+                </p>
+                <button
+                  className="sparkle-btn"
+                  onClick={() => {
+                    playSoftPop(soundEnabled);
+                    setJonahStage(0);
+                    setJonahNote(null);
+                    setJonahWrong(false);
+                  }}
+                >
+                  <Sparkles size={16} /> Play Again
+                </button>
+              </div>
+            ) : (
+              <>
+                <p className="quiz-question">{JONAH_STEPS[jonahStage].prompt}</p>
+                <div className="quiz-options">
+                  {JONAH_STEPS[jonahStage].choices.map((ch) => (
+                    <button
+                      key={ch.label}
+                      className="quiz-btn"
+                      onClick={() => handleJonahChoice(ch)}
+                    >
+                      <span>{ch.label}</span>
+                    </button>
+                  ))}
+                </div>
+                {jonahNote && (
+                  <p
+                    className={`quiz-feedback ${
+                      jonahWrong ? 'quiz-feedback--try' : 'quiz-feedback--good'
+                    }`}
+                  >
+                    {jonahNote}
+                  </p>
+                )}
+              </>
+            )}
           </section>
         )}
 

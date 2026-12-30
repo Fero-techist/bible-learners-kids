@@ -571,7 +571,7 @@ export function createBibleIslandScene(container, callbacks = {}) {
   controls.dampingFactor = 0.065;
   controls.enablePan = false;
   controls.minDistance = 7.5;
-  controls.maxDistance = 32;
+  controls.maxDistance = 48;
   controls.maxPolarAngle = Math.PI * 0.485;
   controls.minPolarAngle = Math.PI * 0.16;
   controls.autoRotate = true;
@@ -646,11 +646,11 @@ export function createBibleIslandScene(container, callbacks = {}) {
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(2048, 2048);
   sunLight.shadow.camera.near = 2;
-  sunLight.shadow.camera.far = 60;
-  sunLight.shadow.camera.left = -16;
-  sunLight.shadow.camera.right = 16;
-  sunLight.shadow.camera.top = 16;
-  sunLight.shadow.camera.bottom = -16;
+  sunLight.shadow.camera.far = 85;
+  sunLight.shadow.camera.left = -28;
+  sunLight.shadow.camera.right = 28;
+  sunLight.shadow.camera.top = 20;
+  sunLight.shadow.camera.bottom = -20;
   sunLight.shadow.bias = -0.0005;
   sunLight.shadow.normalBias = 0.03;
   scene.add(sunLight);
@@ -1481,6 +1481,281 @@ export function createBibleIslandScene(container, callbacks = {}) {
     selectedId = landmarkId || null;
   }
 
+  // === 6. SISTER ISLAND: NATIVITY HILL (Baby Jesus & Star of Bethlehem) ===
+  const nativityIsland = new THREE.Group();
+  nativityIsland.position.set(17.4, 0.5, -2.5);
+
+  // Floating sandy/golden mini island base
+  const natGrass = new THREE.Mesh(
+    new THREE.CylinderGeometry(4.3, 3.9, 0.85, 28),
+    makeMat('#ead3a1', { roughness: 0.88 })
+  );
+  natGrass.position.y = 0;
+  nativityIsland.add(addShadow(natGrass, false, true));
+
+  const natRock = new THREE.Mesh(
+    new THREE.CylinderGeometry(3.8, 1.9, 2.2, 14),
+    makeMat('#b28257', { roughness: 0.92, flatShading: true })
+  );
+  natRock.position.y = -1.5;
+  nativityIsland.add(addShadow(natRock));
+
+  const natTip = new THREE.Mesh(
+    new THREE.ConeGeometry(1.9, 1.8, 10),
+    makeMat('#856042', { roughness: 0.95, flatShading: true })
+  );
+  natTip.rotation.x = Math.PI;
+  natTip.position.y = -3.45;
+  nativityIsland.add(addShadow(natTip));
+
+  // Cozy wooden Bethlehem stable
+  const stableMat = makeMat('#8d5832', { roughness: 0.82 });
+  const stableRoofMat = makeMat('#d4a357', { roughness: 0.86 });
+  [
+    [-1.4, 1.25, -0.8],
+    [1.4, 1.25, -0.8],
+    [-1.4, 1.25, 0.8],
+    [1.4, 1.25, 0.8],
+  ].forEach(([px, py, pz]) => {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 2.1, 8), stableMat);
+    post.position.set(px, py, pz);
+    nativityIsland.add(addShadow(post));
+  });
+  const backWall = new THREE.Mesh(new RoundedBoxGeometry(3.1, 1.85, 0.2, 2, 0.05), makeMat('#a86e42', { roughness: 0.84 }));
+  backWall.position.set(0, 1.25, -0.88);
+  nativityIsland.add(addShadow(backWall));
+
+  // Warm sloped thatched roof
+  const nRoofL = new THREE.Mesh(new RoundedBoxGeometry(2.1, 0.2, 2.45, 2, 0.07), stableRoofMat);
+  nRoofL.position.set(-0.92, 2.48, 0);
+  nRoofL.rotation.z = 0.34;
+  const nRoofR = nRoofL.clone();
+  nRoofR.position.x = 0.92;
+  nRoofR.rotation.z = -0.34;
+  nativityIsland.add(addShadow(nRoofL), addShadow(nRoofR));
+
+  // Glowing Wooden Manger with Swaddled Baby Jesus
+  const manger = new THREE.Mesh(new RoundedBoxGeometry(1.15, 0.44, 0.72, 2, 0.08), makeMat('#9c6334', { roughness: 0.75 }));
+  manger.position.set(0, 0.64, 0.12);
+  const hay = new THREE.Mesh(new THREE.SphereGeometry(0.45, 12, 8), makeMat('#f8d66d', { roughness: 0.88 }));
+  hay.scale.set(1.25, 0.36, 0.75);
+  hay.position.set(0, 0.84, 0.12);
+  const swaddle = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.38, 6, 12), makeMat('#ffffff', { emissive: '#fff4c2', emissiveIntensity: 0.55, roughness: 0.45 }));
+  swaddle.rotation.z = Math.PI / 2;
+  swaddle.position.set(0, 0.98, 0.12);
+  const babyHead = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), makeMat('#f6cfa8', { roughness: 0.55 }));
+  babyHead.position.set(-0.28, 1.04, 0.12);
+  const babyHalo = new THREE.Mesh(
+    new THREE.TorusGeometry(0.24, 0.032, 8, 22),
+    makeMat('#ffe066', { emissive: '#ffbe0b', emissiveIntensity: 1.4, roughness: 0.2 })
+  );
+  babyHalo.position.set(-0.28, 1.08, 0.06);
+  nativityIsland.add(addShadow(manger), hay, swaddle, babyHead, babyHalo);
+
+  // Cute lamb resting beside the manger
+  const natLamb = createSheep(0.74);
+  natLamb.position.set(-1.55, 0.42, 1.25);
+  natLamb.rotation.y = 0.7;
+  nativityIsland.add(natLamb);
+
+  // Mini palm tree on Nativity Hill
+  const palm = new THREE.Group();
+  palm.position.set(2.45, 0.42, -0.5);
+  const pTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.18, 2.3, 8), makeMat('#8b5a2b', { roughness: 0.88 }));
+  pTrunk.position.y = 1.1;
+  pTrunk.rotation.z = -0.14;
+  palm.add(pTrunk);
+  for (let i = 0; i < 5; i++) {
+    const frond = new THREE.Mesh(new THREE.SphereGeometry(0.62, 8, 6), makeMat('#42a659', { roughness: 0.72 }));
+    frond.scale.set(1.5, 0.18, 0.45);
+    const a = (i / 5) * Math.PI * 2;
+    frond.position.set(0.16 + Math.cos(a) * 0.65, 2.2, Math.sin(a) * 0.65);
+    frond.rotation.y = -a;
+    frond.rotation.z = -0.25;
+    palm.add(frond);
+  }
+  nativityIsland.add(addShadow(palm));
+
+  // Glowing Star of Bethlehem hovering high above!
+  const bethlehemStar = new THREE.Group();
+  bethlehemStar.position.set(0, 4.95, 0);
+  const starMatCore = makeMat('#fff59d', { emissive: '#ffd166', emissiveIntensity: 1.9, roughness: 0.1 });
+  const s1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), starMatCore);
+  s1.scale.set(0.55, 1.65, 0.45);
+  const s2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), starMatCore);
+  s2.scale.set(1.65, 0.55, 0.45);
+  bethlehemStar.add(s1, s2);
+  nativityIsland.add(bethlehemStar);
+
+  // Soft vertical golden light beam from the Star down to the manger
+  const beamMat = new THREE.MeshBasicMaterial({
+    color: '#ffe899',
+    transparent: true,
+    opacity: 0.18,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  const starBeam = new THREE.Mesh(new THREE.ConeGeometry(1.75, 4.5, 20, 1, true), beamMat);
+  starBeam.position.set(0, 2.65, 0);
+  nativityIsland.add(starBeam);
+
+  const natLight = new THREE.PointLight('#ffd970', 1.8, 10);
+  natLight.position.set(0, 2.8, 0.8);
+  nativityIsland.add(natLight);
+
+  // Tiny connecting cloud puffs between main island & Nativity Hill
+  [
+    [11.9, 0.1, -1.2, 0.62],
+    [13.1, 0.35, -1.8, 0.52],
+  ].forEach(([cx, cy, cz, cs]) => {
+    const stepCloud = createCloud(cs);
+    stepCloud.group.position.set(cx, cy, cz);
+    scene.add(stepCloud.group);
+    clouds.push({ ...stepCloud, baseX: cx, baseY: cy, speed: 0.08, phase: cx });
+  });
+
+  // Register Nativity Island as interactive landmark
+  nativityIsland.userData.landmarkId = 'nativity';
+  nativityIsland.traverse((child) => {
+    if (child.isMesh) {
+      child.userData.landmarkId = 'nativity';
+      interactiveMeshes.push(child);
+    }
+  });
+  interactiveGroups['nativity'] = nativityIsland;
+  scene.add(nativityIsland);
+
+  // === 7. SISTER ISLAND: JONAH'S OCEAN COVE (Friendly Big Fish & Lighthouse) ===
+  const jonahIsland = new THREE.Group();
+  jonahIsland.position.set(-17.2, 0.25, -3.2);
+
+  // Floating ocean water disc
+  const jWater = new THREE.Mesh(
+    new THREE.CylinderGeometry(4.4, 4.1, 0.82, 30),
+    makeMat('#2ea8df', { roughness: 0.2, metalness: 0.14, transparent: true, opacity: 0.92 })
+  );
+  jWater.position.y = 0;
+  jonahIsland.add(jWater);
+
+  // Rocky reef underside
+  const jRock = new THREE.Mesh(
+    new THREE.CylinderGeometry(4.0, 2.1, 2.0, 14),
+    makeMat('#6e8296', { roughness: 0.9, flatShading: true })
+  );
+  jRock.position.y = -1.35;
+  jonahIsland.add(addShadow(jRock));
+
+  const jTip = new THREE.Mesh(
+    new THREE.ConeGeometry(2.0, 1.85, 10),
+    makeMat('#506173', { roughness: 0.95, flatShading: true })
+  );
+  jTip.rotation.x = Math.PI;
+  jTip.position.y = -3.22;
+  jonahIsland.add(addShadow(jTip));
+
+  // Sandy shore island bump for Nineveh beach
+  const jSand = new THREE.Mesh(
+    new THREE.SphereGeometry(1.75, 18, 12),
+    makeMat('#f7dca3', { roughness: 0.88 })
+  );
+  jSand.scale.set(1.25, 0.48, 1.15);
+  jSand.position.set(-1.95, 0.36, -1.0);
+  jonahIsland.add(addShadow(jSand, false, true));
+
+  // Cute striped beacon lighthouse on the beach
+  const lhBase = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.56, 1.55, 14), makeMat('#ffffff', { roughness: 0.6 }));
+  lhBase.position.set(-2.15, 1.52, -1.0);
+  const lhStripe = new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.51, 0.45, 14), makeMat('#e04f6e', { roughness: 0.55 }));
+  lhStripe.position.set(-2.15, 1.52, -1.0);
+  const lhTop = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.4, 12), makeMat('#ffe066', { emissive: '#ffbe0b', emissiveIntensity: 1.25, roughness: 0.2 }));
+  lhTop.position.set(-2.15, 2.48, -1.0);
+  const lhRoof = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.48, 12), makeMat('#e04f6e', { roughness: 0.55 }));
+  lhRoof.position.set(-2.15, 2.9, -1.0);
+  jonahIsland.add(addShadow(lhBase), lhStripe, lhTop, addShadow(lhRoof));
+
+  // Adorable smiling Blue Whale / Big Fish!
+  const whale = new THREE.Group();
+  whale.position.set(0.85, 0.62, 0.65);
+  whale.rotation.y = -0.65;
+  const wBlue = makeMat('#2b7de9', { roughness: 0.42 });
+  const wBelly = makeMat('#d9f2ff', { roughness: 0.62 });
+
+  const wBody = new THREE.Mesh(new THREE.SphereGeometry(1.18, 22, 18), wBlue);
+  wBody.scale.set(1.48, 0.96, 1.0);
+  whale.add(wBody);
+
+  const wUnder = new THREE.Mesh(new THREE.SphereGeometry(1.02, 18, 12), wBelly);
+  wUnder.scale.set(1.38, 0.48, 0.88);
+  wUnder.position.set(0.12, -0.36, 0);
+  whale.add(wUnder);
+
+  // Tail fluke
+  const tailStem = new THREE.Mesh(new THREE.ConeGeometry(0.48, 1.25, 12), wBlue);
+  tailStem.rotation.z = Math.PI / 2 - 0.32;
+  tailStem.position.set(-1.68, 0.32, 0);
+  whale.add(tailStem);
+  [-0.36, 0.36].forEach((tz) => {
+    const fluke = new THREE.Mesh(new THREE.SphereGeometry(0.38, 10, 8), wBlue);
+    fluke.scale.set(1.2, 0.25, 0.82);
+    fluke.position.set(-2.22, 0.66, tz);
+    fluke.rotation.x = tz > 0 ? 0.28 : -0.28;
+    whale.add(fluke);
+  });
+
+  // Side flippers
+  [-0.95, 0.95].forEach((fz) => {
+    const fin = new THREE.Mesh(new THREE.SphereGeometry(0.38, 10, 8), wBlue);
+    fin.scale.set(1.1, 0.22, 0.65);
+    fin.position.set(0.38, -0.24, fz);
+    fin.rotation.x = fz > 0 ? 0.42 : -0.42;
+    whale.add(fin);
+  });
+
+  // Happy eyes on both sides
+  [-0.68, 0.68].forEach((ez) => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 10), makeMat('#ffffff', { roughness: 0.2 }));
+    eye.position.set(1.28, 0.16, ez);
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.068, 8, 8), makeMat('#111827'));
+    pupil.position.set(1.36, 0.16, ez + (ez > 0 ? 0.04 : -0.04));
+    whale.add(eye, pupil);
+  });
+
+  // Playful animated water spout!
+  const spoutDrops = [];
+  for (let i = 0; i < 6; i++) {
+    const drop = new THREE.Mesh(
+      new THREE.SphereGeometry(0.16, 10, 10),
+      makeMat('#e0f7ff', { emissive: '#b3e5fc', emissiveIntensity: 0.35, transparent: true, opacity: 0.9 })
+    );
+    drop.userData.phase = (i / 6) * Math.PI * 2;
+    drop.userData.side = i % 2 === 0 ? 1 : -1;
+    whale.add(drop);
+    spoutDrops.push(drop);
+  }
+  jonahIsland.add(addShadow(whale));
+
+  // Connecting puff clouds between main island & Jonah's Cove
+  [
+    [-11.8, 0.0, -1.5, 0.62],
+    [-13.0, 0.25, -2.2, 0.5],
+  ].forEach(([cx, cy, cz, cs]) => {
+    const stepCloud = createCloud(cs);
+    stepCloud.group.position.set(cx, cy, cz);
+    scene.add(stepCloud.group);
+    clouds.push({ ...stepCloud, baseX: cx, baseY: cy, speed: -0.08, phase: cx });
+  });
+
+  // Register Jonah's Cove as interactive landmark
+  jonahIsland.userData.landmarkId = 'jonah';
+  jonahIsland.traverse((child) => {
+    if (child.isMesh) {
+      child.userData.landmarkId = 'jonah';
+      interactiveMeshes.push(child);
+    }
+  });
+  interactiveGroups['jonah'] = jonahIsland;
+  scene.add(jonahIsland);
+
   // --- HARP STRING PULSE ---
   let harpPulse = 0;
   function pulseHarp(noteIndex = 0) {
@@ -1741,16 +2016,43 @@ export function createBibleIslandScene(container, callbacks = {}) {
     if (focusId && interactiveGroups[focusId]) {
       const g = interactiveGroups[focusId];
       const lm = LANDMARKS.find((l) => l.id === focusId);
-      haloRing.position.x += (g.position.x - haloRing.position.x) * Math.min(dt * 8, 1);
-      haloRing.position.z += (g.position.z - haloRing.position.z) * Math.min(dt * 8, 1);
-      haloRing.position.y = Math.max(0.56, g.position.y + 0.14);
-      if (lm) haloMat.color.lerp(new THREE.Color(lm.accent || '#ffe066'), Math.min(dt * 6, 1));
-      const pulse = 1 + Math.sin(elapsed * 3.2) * 0.06;
-      haloRing.scale.setScalar(pulse);
-      haloMat.opacity += (0.52 - haloMat.opacity) * Math.min(dt * 6, 1);
+      const isOuter = focusId === 'nativity' || focusId === 'jonah';
+      if (isOuter) {
+        haloMat.opacity += (0 - haloMat.opacity) * Math.min(dt * 6, 1);
+      } else {
+        haloRing.position.x += (g.position.x - haloRing.position.x) * Math.min(dt * 8, 1);
+        haloRing.position.z += (g.position.z - haloRing.position.z) * Math.min(dt * 8, 1);
+        haloRing.position.y = Math.max(0.56, g.position.y + 0.14);
+        if (lm) haloMat.color.lerp(new THREE.Color(lm.accent || '#ffe066'), Math.min(dt * 6, 1));
+        const pulse = 1 + Math.sin(elapsed * 3.2) * 0.06;
+        haloRing.scale.setScalar(pulse);
+        haloMat.opacity += (0.52 - haloMat.opacity) * Math.min(dt * 6, 1);
+      }
     } else {
       haloMat.opacity += (0 - haloMat.opacity) * Math.min(dt * 6, 1);
     }
+
+    // Nativity Hill gentle float & Star of Bethlehem spin/glow
+    nativityIsland.position.y = 0.5 + Math.sin(elapsed * 0.55 + 1.4) * 0.22;
+    bethlehemStar.rotation.y = elapsed * 0.85;
+    bethlehemStar.scale.setScalar(1 + Math.sin(elapsed * 2.8) * 0.09);
+    beamMat.opacity = (activeSky === 'night' ? 0.34 : activeSky === 'sunset' ? 0.24 : 0.14) + Math.sin(elapsed * 2.0) * 0.03;
+    natLight.intensity = 1.4 * preset.glowFactor;
+
+    // Jonah's Cove gentle float, whale bob & playful water spout
+    jonahIsland.position.y = 0.25 + Math.sin(elapsed * 0.6 + 2.6) * 0.2;
+    whale.position.y = 0.62 + Math.sin(elapsed * 1.6) * 0.11;
+    whale.rotation.z = Math.sin(elapsed * 1.2) * 0.055;
+    spoutDrops.forEach((d) => {
+      const t = (elapsed * 1.8 + d.userData.phase) % (Math.PI * 2);
+      const lift = t / (Math.PI * 2);
+      d.position.set(
+        0.55 + d.userData.side * lift * 0.58,
+        1.1 + Math.sin(lift * Math.PI) * 1.65,
+        Math.sin(t * 2) * 0.18
+      );
+      d.scale.setScalar(Math.max(0.15, (1 - lift * 0.6) * 1.1));
+    });
 
     // Celebration particles
     for (let i = celebrationParticles.length - 1; i >= 0; i--) {
@@ -1791,7 +2093,9 @@ export function createBibleIslandScene(container, callbacks = {}) {
       const ch = container.clientHeight || window.innerHeight;
       const projected = {};
       for (const lm of LANDMARKS) {
-        tempVec.set(lm.anchor[0], lm.anchor[1] + islandGroup.position.y, lm.anchor[2]);
+        const yOffset =
+          lm.id === 'nativity' || lm.id === 'jonah' ? 0 : islandGroup.position.y;
+        tempVec.set(lm.anchor[0], lm.anchor[1] + yOffset, lm.anchor[2]);
         tempVec.project(camera);
         projected[lm.id] = {
           x: (tempVec.x * 0.5 + 0.5) * cw,
