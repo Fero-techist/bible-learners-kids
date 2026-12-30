@@ -18,6 +18,7 @@ import {
   TV_EPISODES,
   NATIVITY_GIFTS,
   JONAH_STEPS,
+  LANDMARKS,
   YOUTUBE_CHANNEL_URL,
   YOUTUBE_VIDEOS_URL,
   YOUTUBE_SHORTS_URL,
@@ -40,6 +41,7 @@ export default function LandmarkModal({
   onCelebrate,
   onEarnStar,
   onOpenArcade,
+  onNavigateLandmark,
   onClose,
 }) {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
@@ -154,6 +156,10 @@ export default function LandmarkModal({
       playSoftPop(soundEnabled);
     }
   };
+
+  const currentIdx = LANDMARKS.findIndex((l) => l.id === landmark.id);
+  const prevLandmark = LANDMARKS[(currentIdx - 1 + LANDMARKS.length) % LANDMARKS.length];
+  const nextLandmark = LANDMARKS[(currentIdx + 1) % LANDMARKS.length];
 
   return (
     <aside
@@ -735,6 +741,29 @@ export default function LandmarkModal({
       </div>
 
       <div className="story-card__footer">
+        <div className="tour-row">
+          <button
+            type="button"
+            className="tour-btn"
+            onClick={() => onNavigateLandmark?.(prevLandmark.id)}
+            title={`Go to ${prevLandmark.label}`}
+          >
+            <ChevronLeft size={15} />
+            <span>{prevLandmark.shortLabel}</span>
+          </button>
+          <button
+            type="button"
+            className="tour-btn tour-btn--next"
+            onClick={() => onNavigateLandmark?.(nextLandmark.id)}
+            title={`Next stop: ${nextLandmark.label}`}
+          >
+            <span>
+              Next: {nextLandmark.emoji} {nextLandmark.shortLabel}
+            </span>
+            <ChevronRight size={15} />
+          </button>
+        </div>
+
         <a
           href={landmark.youtubeQuery || YOUTUBE_CHANNEL_URL}
           target="_blank"

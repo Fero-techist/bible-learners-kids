@@ -2360,8 +2360,264 @@ a {
   }
 }
 
+/* === GUIDED TOUR, WELCOME ACTION & ISLAND MAP === */
+.welcome-tour-btn {
+  border: none;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2596be, #38bdf8);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(37, 150, 190, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.welcome-tour-btn:hover {
+  transform: scale(1.05);
+}
+
+.tour-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.tour-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(30, 45, 69, 0.1);
+  background: rgba(30, 45, 69, 0.05);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.story-card--night .tour-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #eef2ff;
+}
+
+.tour-btn:hover {
+  transform: translateY(-1px);
+}
+
+.tour-btn--next {
+  margin-left: auto;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 82%, #ffffff));
+  border-color: transparent;
+  color: #ffffff !important;
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+.dock-btn--map {
+  background: rgba(14, 165, 233, 0.14);
+  color: #0369a1;
+}
+
+.glass--night .dock-btn--map {
+  background: rgba(56, 189, 248, 0.22);
+  color: #bae6fd;
+}
+
+.bottom-dock {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.bottom-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.explore-card {
+  width: min(540px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 28px;
+  background: rgba(255, 253, 248, 0.97);
+  border: 2px solid #ffffff;
+  box-shadow: 0 26px 60px rgba(15, 23, 42, 0.32);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: slideUpModal 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.explore-card--night {
+  background: rgba(23, 31, 68, 0.96);
+  border-color: rgba(164, 184, 255, 0.3);
+  color: #f0f4ff;
+}
+
+.explore-icon-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: #e0f2fe;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+
+.explore-card--night .explore-icon-badge {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.explore-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 13px 10px;
+  border-radius: 18px;
+  border: 2px solid rgba(30, 45, 69, 0.08);
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.explore-card--night .explore-tile {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f4f7ff;
+}
+
+.explore-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--tile-accent);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--tile-accent) 20%, transparent);
+}
+
+.explore-tile--active {
+  border-color: var(--tile-accent);
+  background: color-mix(in srgb, var(--tile-accent) 12%, #ffffff);
+}
+
+.explore-card--night .explore-tile--active {
+  background: color-mix(in srgb, var(--tile-accent) 26%, rgba(23, 31, 68, 0.92));
+}
+
+.explore-tile__emoji {
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.explore-tile__icon {
+  height: 28px;
+  display: grid;
+  place-items: center;
+}
+
+.explore-tile__label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.explore-tile__sub {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.explore-card--night .explore-tile__sub {
+  color: #c5d1fa;
+}
+
+.explore-shortcuts {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 8px;
+}
+
+.explore-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.explore-action--arcade {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #422006;
+  box-shadow: 0 6px 14px rgba(245, 158, 11, 0.3);
+}
+
+.explore-action--stars {
+  background: #fffbeb;
+  border: 2px solid rgba(245, 158, 11, 0.42);
+  color: #92400e;
+}
+
+.explore-card--night .explore-action--stars {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fde68a;
+}
+
 /* === RESPONSIVE === */
 @media (max-width: 720px) {
+  .top-hud {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .brand-pill {
+    align-self: flex-start;
+    padding: 6px 13px 6px 7px;
+  }
+
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-text strong {
+    font-size: 14.5px;
+  }
+
+  .controls-pill {
+    justify-content: space-between;
+    width: 100%;
+    padding: 5px 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .controls-pill::-webkit-scrollbar {
+    display: none;
+  }
+
   .sky-btn__label {
     display: none;
   }
@@ -2370,32 +2626,56 @@ a {
     padding: 7px 9px;
   }
 
+  .star-hud-btn {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+
+  .hud-icon-btn {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
   .welcome-pill {
     top: auto;
-    bottom: 84px;
+    bottom: 82px;
     font-size: 12px;
-    max-width: calc(100vw - 24px);
-    white-space: normal;
-    text-align: center;
+    max-width: calc(100vw - 20px);
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px 12px;
   }
 
   .story-card {
     top: auto;
-    left: 12px;
-    right: 12px;
-    bottom: 80px;
+    left: 10px;
+    right: 10px;
+    bottom: 76px;
     width: auto;
-    max-height: 54vh;
+    max-height: 58vh;
     border-radius: 24px;
+  }
+
+  .bottom-dock-wrap {
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
   }
 
   .bottom-dock {
     padding: 5px;
     gap: 3px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 12px, black calc(100% - 16px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, black 12px, black calc(100% - 16px), transparent 100%);
   }
 
   .dock-btn {
-    padding: 8px 11px;
+    padding: 8px 10px;
     font-size: 12.5px;
+  }
+
+  .explore-shortcuts {
+    grid-template-columns: 1fr;
   }
 }

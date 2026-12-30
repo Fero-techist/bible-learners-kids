@@ -25,6 +25,7 @@ import { playSoftPop, playSparkleChime } from "./utils/soundEffects";
 import LandmarkModal from "./components/LandmarkModal";
 import StarPassportModal from "./components/StarPassportModal";
 import BibleArcadeModal from "./components/BibleArcadeModal";
+import ExploreMapModal from "./components/ExploreMapModal";
 
 const STARS_STORAGE_KEY = "bible_learners_stars_v1";
 
@@ -61,6 +62,7 @@ export default function App() {
   const [passportOpen, setPassportOpen] = useState(false);
   const [gameOpen, setGameOpen] = useState(false);
   const [gameTab, setGameTab] = useState("memory");
+  const [mapOpen, setMapOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState(null);
   const [copiedShare, setCopiedShare] = useState(false);
   const toastTimerRef = useRef(null);
@@ -165,6 +167,7 @@ export default function App() {
     setShowWelcomeHint(false);
     setPassportOpen(false);
     setGameOpen(false);
+    setMapOpen(false);
     if (id === "overview") {
       setActiveLandmarkId(null);
       sceneApiRef.current?.focusLandmark("overview");
@@ -234,9 +237,29 @@ export default function App() {
     playSoftPop(soundEnabled);
     setShowWelcomeHint(false);
     setPassportOpen(false);
+    setMapOpen(false);
     setGameTab(tab);
     setGameOpen(true);
   };
+
+  // Close open overlays with Escape key for effortless desktop navigation
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key !== "Escape") return;
+      if (mapOpen) {
+        setMapOpen(false);
+      } else if (passportOpen) {
+        setPassportOpen(false);
+      } else if (gameOpen) {
+        setGameOpen(false);
+      } else if (activeLandmarkId) {
+        setActiveLandmarkId(null);
+        sceneApiRef.current?.focusLandmark("overview");
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mapOpen, passportOpen, gameOpen, activeLandmarkId]);
 
   const handleCloseArcade = () => setGameOpen(false);
   const handleToggleSound = () => {
@@ -402,10 +425,14 @@ export default function App() {
             size={15}
             className="welcome-pill__icon"
           />
-          <span>
-            Drag to spin the island • Tap any landmark to explore stories &
-            play!
-          </span>
+          <span>Spin the islands or tap a stop!</span>
+          <button
+            type="button"
+            className="welcome-tour-btn"
+            onClick={() => handleSelectLandmark("ark")}
+          >
+            Start Tour →
+          </button>
         </div>
       )}
 
@@ -421,6 +448,7 @@ export default function App() {
         onCelebrate={handleCelebrate}
         onEarnStar={earnStar}
         onOpenArcade={handleOpenArcade}
+        onNavigateLandmark={handleSelectLandmark}
         onClose={() => handleSelectLandmark("overview")}
       />
 
@@ -457,12 +485,40 @@ export default function App() {
         onClose={handleCloseArcade}
       />
 
+      {/* Full Island Map / Quick Jump Sheet */}
+      <ExploreMapModal
+        open={mapOpen}
+        isNight={isNight}
+        activeLandmarkId={activeLandmarkId}
+        earnedCount={earnedStars.length}
+        onSelectLandmark={handleSelectLandmark}
+        onOpenArcade={handleOpenArcade}
+        onOpenPassport={() => setPassportOpen(true)}
+        onClose={() => setMapOpen(false)}
+      />
+
       {/* Bottom Quick-Jump Dock */}
       <nav
         className="bottom-dock-wrap"
         aria-label="Explore island landmarks"
       >
         <div className={`bottom-dock ${isNight ? "glass--night" : ""}`}>
+          <button
+            className="dock-btn dock-btn--map"
+            onClick={() => {
+              playSoftPop(soundEnabled);
+              setShowWelcomeHint(false);
+              setMapOpen(true);
+            }}
+            style={{ "--dock-color": "#0ea5e9" }}
+            aria-label="Open Island Map"
+          >
+            <span className="dock-emoji" aria-hidden="true">
+              🗺️
+            </span>
+            <span>Map</span>
+          </button>
+
           <button
             className={`dock-btn ${!activeLandmarkId ? "dock-btn--active" : ""}`}
             onClick={() => handleSelectLandmark("overview")}
