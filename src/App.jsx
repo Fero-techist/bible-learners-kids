@@ -24,7 +24,7 @@ import { createBibleIslandScene } from "./scene/createBibleIslandScene";
 import { playSoftPop, playSparkleChime } from "./utils/soundEffects";
 import LandmarkModal from "./components/LandmarkModal";
 import StarPassportModal from "./components/StarPassportModal";
-import MemoryMatchModal from "./components/MemoryMatchModal";
+import BibleArcadeModal from "./components/BibleArcadeModal";
 
 const STARS_STORAGE_KEY = "bible_learners_stars_v1";
 
@@ -60,6 +60,7 @@ export default function App() {
   const [earnedStars, setEarnedStars] = useState(loadSavedStars);
   const [passportOpen, setPassportOpen] = useState(false);
   const [gameOpen, setGameOpen] = useState(false);
+  const [gameTab, setGameTab] = useState("memory");
   const [toastMsg, setToastMsg] = useState(null);
   const [copiedShare, setCopiedShare] = useState(false);
   const toastTimerRef = useRef(null);
@@ -229,6 +230,15 @@ export default function App() {
     playSoftPop(soundEnabled);
   };
 
+  const handleOpenArcade = (tab = "memory") => {
+    playSoftPop(soundEnabled);
+    setShowWelcomeHint(false);
+    setPassportOpen(false);
+    setGameTab(tab);
+    setGameOpen(true);
+  };
+
+  const handleCloseArcade = () => setGameOpen(false);
   const handleToggleSound = () => {
     const next = !soundEnabled;
     setSoundEnabled(next);
@@ -410,6 +420,7 @@ export default function App() {
         onPlayHarpNote={handlePlayHarpNote}
         onCelebrate={handleCelebrate}
         onEarnStar={earnStar}
+        onOpenArcade={handleOpenArcade}
         onClose={() => handleSelectLandmark("overview")}
       />
 
@@ -433,16 +444,17 @@ export default function App() {
         onReset={handleResetStars}
       />
 
-      {/* Bible Memory Match Mini-Game Modal */}
-      <MemoryMatchModal
+      {/* 3-Game Bible Kids Arcade Modal */}
+      <BibleArcadeModal
         open={gameOpen}
+        initialTab={gameTab}
         isNight={isNight}
         soundEnabled={soundEnabled}
-        onWin={() => {
-          earnStar("memory_champ");
-          sceneApiRef.current?.triggerCelebration("bible");
+        onWinGame={(badgeId, landmarkId) => {
+          earnStar(badgeId);
+          sceneApiRef.current?.triggerCelebration(landmarkId);
         }}
-        onClose={() => setGameOpen(false)}
+        onClose={handleCloseArcade}
       />
 
       {/* Bottom Quick-Jump Dock */}
@@ -490,18 +502,13 @@ export default function App() {
 
           <button
             className={`dock-btn ${gameOpen ? "dock-btn--active" : ""}`}
-            onClick={() => {
-              playSoftPop(soundEnabled);
-              setShowWelcomeHint(false);
-              setPassportOpen(false);
-              setGameOpen(true);
-            }}
+            onClick={() => handleOpenArcade("memory")}
             style={{ "--dock-color": "#f59e0b" }}
           >
             <span className="dock-emoji" aria-hidden="true">
               🎮
             </span>
-            <span>Game</span>
+            <span>Arcade</span>
           </button>
         </div>
       </nav>

@@ -39,6 +39,7 @@ export default function LandmarkModal({
   onPlayHarpNote,
   onCelebrate,
   onEarnStar,
+  onOpenArcade,
   onClose,
 }) {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
@@ -704,6 +705,27 @@ export default function LandmarkModal({
               </>
             )}
           </section>
+        )}
+
+        {/* Quick Jump to the 3-Game Bible Arcade */}
+        {['ark', 'nativity', 'jonah'].includes(landmark.id) && (
+          <button
+            type="button"
+            className="arcade-jump-btn"
+            onClick={() =>
+              onOpenArcade?.(landmark.id === 'ark' ? 'ark' : landmark.id === 'jonah' ? 'trivia' : 'memory')
+            }
+          >
+            <span>
+              🎮{' '}
+              {landmark.id === 'ark'
+                ? 'Play Ark Pair-Up Game!'
+                : landmark.id === 'jonah'
+                  ? 'Try Bible Trivia Challenge!'
+                  : 'Play Memory Match in Arcade!'}
+            </span>
+            <ChevronRight size={17} />
+          </button>
         )}
 
         {/* Lesson Takeaway */}

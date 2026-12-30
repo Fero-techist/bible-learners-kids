@@ -359,6 +359,50 @@ export const STAR_BADGES = [
   { id: 'memory_champ', title: 'Memory Champion', emoji: '🎮', hint: 'Win Bible Memory Match' },
   { id: 'star_follower', title: 'Star Follower', emoji: '⭐', hint: 'Complete Nativity Gift Game' },
   { id: 'brave_helper', title: 'Brave Helper', emoji: '🐋', hint: 'Guide Jonah to Nineveh' },
+  { id: 'ark_captain', title: 'Ark Captain', emoji: '⛵', hint: 'Board all pairs in Ark Pair-Up' },
+  { id: 'trivia_hero', title: 'Trivia Hero', emoji: '🧠', hint: 'Score 4/5 in Bible Trivia' },
+];
+
+export const ARK_ANIMALS = [
+  { id: 'lion', emoji: '🦁', name: 'Lion', sound: 'Roar!', color: '#f59e0b' },
+  { id: 'elephant', emoji: '🐘', name: 'Elephant', sound: 'Trumpet!', color: '#64748b' },
+  { id: 'giraffe', emoji: '🦒', name: 'Giraffe', sound: 'Tall & proud!', color: '#eab308' },
+  { id: 'lamb', emoji: '🐑', name: 'Lamb', sound: 'Baa baa!', color: '#10b981' },
+  { id: 'dove', emoji: '🕊️', name: 'Dove', sound: 'Peace & hope!', color: '#0ea5e9' },
+  { id: 'turtle', emoji: '🐢', name: 'Turtle', sound: 'Steady wins!', color: '#16a34a' },
+];
+
+export const BIBLE_TRIVIA_QUESTIONS = [
+  {
+    q: 'Why did Noah build a giant wooden ark?',
+    options: ['Because God asked him to & he obeyed', 'To race across the lake', 'To catch big clouds'],
+    correct: 0,
+    note: 'Genesis 6:22 — Noah did everything just as God commanded him!',
+  },
+  {
+    q: 'What animal swallowed Jonah in the Bible story?',
+    options: ['A giant frog', 'A great big fish', 'A friendly penguin'],
+    correct: 1,
+    note: 'Jonah 1:17 — Jonah prayed inside the big fish and God rescued him!',
+  },
+  {
+    q: 'What shone brightly in the sky above Baby Jesus?',
+    options: ['A giant kite', 'A bright special star', 'A flying lantern'],
+    correct: 1,
+    note: 'Matthew 2:9 — The star led the Wise Men straight to Jesus!',
+  },
+  {
+    q: 'When can kids talk to Jesus in prayer?',
+    options: ['Only on Sundays', 'Only at bedtime', 'Anytime, anywhere!'],
+    correct: 2,
+    note: 'Philippians 4:6 — Jesus loves hearing from you morning, noon, and night!',
+  },
+  {
+    q: 'What sign did God put in the clouds as His promise to Noah?',
+    options: ['A glowing rainbow', 'A snow castle', 'A purple mountain'],
+    correct: 0,
+    note: 'Genesis 9:13 — God keeps every promise He makes!',
+  },
 ];
 
 export const NATIVITY_GIFTS = [

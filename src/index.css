@@ -1649,6 +1649,270 @@ a {
   color: #d6dfff;
 }
 
+/* === 3-GAME ARCADE TABS, ARK PAIR-UP & TRIVIA === */
+.arcade-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 5px;
+  border-radius: 18px;
+  background: rgba(30, 45, 69, 0.06);
+}
+
+.game-card--night .arcade-tabs {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.arcade-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 8px;
+  border-radius: 13px;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.game-card--night .arcade-tab {
+  color: #cbd5ff;
+}
+
+.arcade-tab--active {
+  background: #ffffff;
+  color: var(--ink) !important;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.12);
+}
+
+.game-card--night .arcade-tab--active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff !important;
+}
+
+.arcade-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.arcade-jump-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 15px;
+  border: 2px solid rgba(245, 158, 11, 0.42);
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  color: #92400e;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.arcade-jump-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(245, 158, 11, 0.24);
+}
+
+.story-card--night .arcade-jump-btn {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: rgba(251, 191, 36, 0.48);
+  color: #fde68a;
+}
+
+/* Ark Pair-Up Game */
+.ark-deck-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 15px;
+  background: rgba(37, 150, 190, 0.1);
+}
+
+.game-card--night .ark-deck-bar {
+  background: rgba(56, 189, 248, 0.15);
+}
+
+.ark-deck-label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: #0e7490;
+}
+
+.game-card--night .ark-deck-label {
+  color: #bae6fd;
+}
+
+.ark-deck-slots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.ark-slot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: #94a3b8;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ark-slot--on {
+  background: #fef3c7;
+  transform: scale(1.08);
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+}
+
+.animal-dock-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.animal-token {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 6px;
+  border-radius: 16px;
+  border: 2px solid rgba(30, 45, 69, 0.1);
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.22s ease, box-shadow 0.15s ease;
+}
+
+.game-card--night .animal-token {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+
+.animal-token:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  border-color: var(--animal-color);
+}
+
+.animal-token--picked {
+  border-color: var(--animal-color);
+  background: color-mix(in srgb, var(--animal-color) 18%, #ffffff);
+  transform: scale(1.06);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--animal-color) 32%, transparent);
+}
+
+.animal-token--wrong {
+  border-color: #f43f5e !important;
+  animation: wiggleWrong 0.32s ease;
+}
+
+.animal-token--boarded {
+  opacity: 0.28;
+  transform: scale(0.92);
+  cursor: default;
+}
+
+@keyframes wiggleWrong {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.animal-token__emoji {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.animal-token__name {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Bible Trivia */
+.trivia-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trivia-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.trivia-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(30, 45, 69, 0.16);
+  transition: all 0.2s ease;
+}
+
+.game-card--night .trivia-dot {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.trivia-dot--done {
+  background: #34d399;
+}
+
+.trivia-dot--active {
+  background: #f59e0b;
+  transform: scale(1.25);
+}
+
+.trivia-question-card {
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(56, 189, 248, 0.1));
+  border: 1.5px solid rgba(245, 158, 11, 0.26);
+}
+
+.trivia-question-text {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.trivia-reveal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .arcade-tab {
+    font-size: 11.5px;
+    padding: 8px 4px;
+  }
+  .animal-dock-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* === SCENARIO MINI-GAMES (Nativity & Jonah) === */
 .gift-grid {
   display: grid;
